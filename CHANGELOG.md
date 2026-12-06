@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.11.3](https://github.com/powerfullz/override-rules/compare/src-v2.11.2...src-v2.11.3) (2026-12-06)
+
+
+### Features
+
+- 落地节点加入 香港-Wawo | IPV6(前置组自动排除,香港组仍保留 香港-电信) ([d696420](https://github.com/powerfullz/override-rules/commit/d6964204d352cb7ea99d595e318d09acd665e387))
 ## [2.11.2](https://github.com/powerfullz/override-rules/compare/src-v2.11.1...src-v2.11.2) (2026-11-23)
 
 
