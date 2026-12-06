@@ -23,7 +23,7 @@
 * **香港节点组固定 `select`**（手动选择），其余地区组仍随 `grouptype` 参数
 * **`threshold` 默认 1**：单节点地区（如只有一台的韩国）也单独成组
 * **polymarket 内联**：`polymarket.com` / `.cash` / `.app` / `.gg` / `poly.market` 直接写进「加密货币」组（GEOSITE 未收录）
-* **链式代理**：落地节点只放「日本-Zouter」（`chain-keyword` 名称匹配 + `chain-server` 的 `server:port` 精确匹配，改名不失效），「前置代理」组 = `DIRECT`（首位，默认不链）+ 其余全部非落地节点；同机多入站必须用 `IP:端口` 定位（Zouter 的 11160 是落地、29629 是香港-电信）
+* **链式代理**：落地节点放「日本-Zouter」+「香港-Wawo | IPV6」两个（`chain-keyword` 名称匹配 + `chain-server` 的 `server:port` 精确匹配，改名不失效），可在「落地节点」组里切换出口；「前置代理」组 = `DIRECT`（首位，默认不链）+ 其余全部非落地节点；同机多入站必须用 `IP:端口` 定位（Zouter 的 11160 是落地、29629 是香港-电信；Wawo 的 23454 是落地、29629 是电信中转，均**不可**只写 IP）
 * **release workflow 额外 purge `@dist` 精确变体**，保证客户端使用的链接即时拿到新构建
 
 [点击访问 Forgejo 上的镜像](https://git.l3zc.com/powerfullz/override-rules)
