@@ -1,30 +1,39 @@
 # Changelog
 
-## [2.10.7](https://github.com/powerfullz/override-rules/compare/src-v2.10.6...src-v2.10.7) (2026-12-16)
+## [2.11.0](https://github.com/powerfullz/override-rules/compare/src-v2.11.3...src-v2.11.0) (2026-12-23)
 
 
 ### Bug Fixes
 
+- Exclude server from typecheck ([032b91f](https://github.com/powerfullz/override-rules/commit/032b91f3163e7dd9b99ec0db04b79efcccdd9bb0))
+- Correct license info ([c0a03a5](https://github.com/powerfullz/override-rules/commit/c0a03a58bbd2d025ff392e775950a3024288a5d4))
 - Fix(rules): remove `microsoft@cn` from proxy list since their server is
 way too slow ([27cf234](https://github.com/powerfullz/override-rules/commit/27cf2345c65afc001d0cc57352ebb9a6cdd9a982))
 - Unable to login to control plane due to fake-ip problem ([6c1befc](https://github.com/powerfullz/override-rules/commit/6c1befc4cbe047a0509693b62c992f0447180a31))
-
-
-### Chores
-
-- Sync fake-ip filter with ShellCrash list ([ea15fd1](https://github.com/powerfullz/override-rules/commit/ea15fd1e37cab30d72072b7942bbc5fd8579ae7a))
-## [2.10.6](https://github.com/powerfullz/override-rules/compare/src-v2.10.5...src-v2.10.6) (2026-12-13)
-
-
-### Bug Fixes
-
 - Actually install newly updated dependencies i guess ([39c7428](https://github.com/powerfullz/override-rules/commit/39c74285a23edec5a842172baff16f280f31f328))
 - Fix crlf problem on windows by adding `.gitattributes` ([2a98b58](https://github.com/powerfullz/override-rules/commit/2a98b58f20adfc64dd3d79b7ecb9dcbc4d113a29))
+- Remove duplicate https prefix in GFWList URL ([6cb7493](https://github.com/powerfullz/override-rules/commit/6cb749361ae2fc34052f4c9a6b7520f98364a22c))
+- Fix url for AI Services ([875384d](https://github.com/powerfullz/override-rules/commit/875384d7b5ebe29daccd5648239da740debc2d58))
+- Delete `snssdk.com` for douyin to function correctly ([3e64065](https://github.com/powerfullz/override-rules/commit/3e6406513f0fe17ef4206e8f37e9a5827e531ee6))
+- Drop nameless proxy nodes at analysis boundary ([b724ac4](https://github.com/powerfullz/override-rules/commit/b724ac40881ed61064c3be502797c6a553abbb14))
+- Add vscode download domain to avoid slow download speed ([57ddf3c](https://github.com/powerfullz/override-rules/commit/57ddf3c92870950c8c7a10c2e7cc3403f54a88f1))
+- Adjust default adblock source ([670a0fe](https://github.com/powerfullz/override-rules/commit/670a0fe563b4932e712e7a297d83fb4c7c6eb222))
+- 删除 GoogleFCM 相关规则 ([757d8af](https://github.com/powerfullz/override-rules/commit/757d8af57a7e810ff32391e295fd3cea0d7ca023))
+- Adblock=0 时隐藏广告拦截组 ([f24f27f](https://github.com/powerfullz/override-rules/commit/f24f27f20f402f0ab88faf02612572381263537a))
+- 修改`force-dns-mapping`为 `false` ([45e3e77](https://github.com/powerfullz/override-rules/commit/45e3e77e6e9a03a7198f6e7d749ce9c54b989d7d))
+- 继承上游 dns.listen 以保留本地 DNS 监听 ([b9ad42b](https://github.com/powerfullz/override-rules/commit/b9ad42b1d2e47bb379823b7ac7db30644a245c82))
 
 
 ### Chores
 
+- Chore(license): replace MIT license with MITNC-1.0 License since Dario
+has only got one ball ([25994c7](https://github.com/powerfullz/override-rules/commit/25994c7f4b89c3348e43611ee57b64379f0ba3be))
+- Update dependencies ([f053885](https://github.com/powerfullz/override-rules/commit/f053885c5a0236e357a8289f6ebdfe4d5194c424))
+- Sync fake-ip filter with ShellCrash list ([ea15fd1](https://github.com/powerfullz/override-rules/commit/ea15fd1e37cab30d72072b7942bbc5fd8579ae7a))
 - Update npm dev dependencies ([b6da951](https://github.com/powerfullz/override-rules/commit/b6da951ba17abc2759ad35bd5f23a8b6582dcbfc))
+- Update dependencies ([15e2dd0](https://github.com/powerfullz/override-rules/commit/15e2dd0f00b94f1a4fa75b93e7fe8bb6553b4f09))
+- Enable no-unnecessary-type-conversion lint rule ([f686a94](https://github.com/powerfullz/override-rules/commit/f686a94f6bec06c109ea70b029f72c58a3338897))
+- Update dependencies ([218e2c1](https://github.com/powerfullz/override-rules/commit/218e2c18f25db8cc71345a3158cb7fc0b7f04b54))
 
 
 ### Documentation
@@ -36,12 +45,36 @@ way too slow ([27cf234](https://github.com/powerfullz/override-rules/commit/27cf
 - Update file paths after src flattening ([fc88fd2](https://github.com/powerfullz/override-rules/commit/fc88fd2775110ca5b90462f5733c378b58d08624))
 - Sync udp design notes and fix stale yaml combo count ([250409a](https://github.com/powerfullz/override-rules/commit/250409a00f170b098d63f0c09cad1bcd3cf7299f))
 - Complete documentation for udp argument ([771a4a0](https://github.com/powerfullz/override-rules/commit/771a4a05782293ae51f9b2fd09978a39a296dc59))
+- Update docs for `udp` argument ([665df20](https://github.com/powerfullz/override-rules/commit/665df207d41e1239260b81e256aab99ef837c510))
+- Refactor some obsolete descriptions ([cde48e2](https://github.com/powerfullz/override-rules/commit/cde48e21a06f04949711dc164c011c1b04ec6511))
+- Update readme ([0f20aaf](https://github.com/powerfullz/override-rules/commit/0f20aaf35b0b14dc946febe3a215c1e267e5b9c0))
+- Describe asynchronous YAML generation ([90b92a0](https://github.com/powerfullz/override-rules/commit/90b92a09f9c89f6ab1ddbd001b2ab75c9419e2ec))
+- Fix stale comments in tun config and arg parser ([53438c1](https://github.com/powerfullz/override-rules/commit/53438c16ffcb3753fdef0029af94ab69ae6aeca8))
+- Document code quality tooling in AGENTS.md ([74b198f](https://github.com/powerfullz/override-rules/commit/74b198f6a73e51efa3fb44323a74522153210348))
+- Update docs ([96f25ee](https://github.com/powerfullz/override-rules/commit/96f25eee62151540fc81886e0d84cd2e79074290))
+- Rewrite `AGENTS.md` ([31c0dc3](https://github.com/powerfullz/override-rules/commit/31c0dc3c7871881c281025d070ff7752eab68e40))
 
 
 ### Features
 
+- Merge upstream 2.10.7 sync with fork customisations ([71a9a2c](https://github.com/powerfullz/override-rules/commit/71a9a2c42caae93c37944fe458353ba53ff63aef))
+- Sync upstream 2.10.7 and replay fork customisations ([8197e8b](https://github.com/powerfullz/override-rules/commit/8197e8be554b748dae449f2d80dcc3e778919449))
+- Several adjustments to server prototype ([ec45e4f](https://github.com/powerfullz/override-rules/commit/ec45e4f1e3d7c689a41ca2469f34b98799f21c04))
+- Feat(server): rename `server.ts` to `main.ts`, add `script-runner.ts`
+prototype ([ee96ee3](https://github.com/powerfullz/override-rules/commit/ee96ee33fad8536a7539d46b532141a27657c9f3))
+- Create server prototype files ([ec9c005](https://github.com/powerfullz/override-rules/commit/ec9c005c656e85d62c74929bfaa1750b70a63025))
 - Add 3 new dns servers to default dns list ([b5ade30](https://github.com/powerfullz/override-rules/commit/b5ade30d6c3bf41e5a955eded6653029dd08a383))
 - Remove `fallback` dns field completely ([a13365b](https://github.com/powerfullz/override-rules/commit/a13365bd07d80d3494f96e74c1d5b8b93e007b81))
+- Add new domain list for AI Services ([cc7bb91](https://github.com/powerfullz/override-rules/commit/cc7bb914e96e9993b76790a23dde1846540a0653))
+- Support overwriting `udp` attribute ([04e54dd](https://github.com/powerfullz/override-rules/commit/04e54dd9123a77e863b0eea3f437ee6b786a181d))
+- Add code quality analysis toolchain ([5f346e5](https://github.com/powerfullz/override-rules/commit/5f346e5f3e22d6ccf2f95a420fe26ec7370f379b))
+- 新增 `adblock` 参数并修复非 regex 模式下服务组 include-all 问题 ([e12b452](https://github.com/powerfullz/override-rules/commit/e12b4526baacea44edb1f69b0c8a36a185ee6ab6))
+- 将 mtu 默认改为 9000 ([a21d26c](https://github.com/powerfullz/override-rules/commit/a21d26cb6a8f069648335d629f9e05baea12732c))
+
+
+### Performance
+
+- Reuse convert.js VM context in YAML generator ([c2b0f7e](https://github.com/powerfullz/override-rules/commit/c2b0f7eaae07964e4f78f47592a6deea23a9905f))
 
 
 ### Refactoring
@@ -49,6 +82,14 @@ way too slow ([27cf234](https://github.com/powerfullz/override-rules/commit/27cf
 - Move proxy group templates into templates/ ([4ad9a63](https://github.com/powerfullz/override-rules/commit/4ad9a63d9ba011e6d7e0daae1c598fa3c4e64b26))
 - Rename modules and files for intuitive naming ([b615ef8](https://github.com/powerfullz/override-rules/commit/b615ef8a51a153f858d8cf3813721ed81099414a))
 - Flatten src directory into project root ([2077309](https://github.com/powerfullz/override-rules/commit/20773092f584ba1441da7b79424c9589ee1561a0))
+- Make YAML generator file I/O asynchronous ([bdc8bcb](https://github.com/powerfullz/override-rules/commit/bdc8bcb2e7ec39c06c35330092ee8f250281feac))
+- Remove redundant conversions and defensive checks ([4274e3e](https://github.com/powerfullz/override-rules/commit/4274e3e2035fa0678c8e2ec293cf13e2ad89655f))
+- Fix issues surfaced by static analysis ([9b5aa25](https://github.com/powerfullz/override-rules/commit/9b5aa25a6048e86383fd9c41bf75ea66b85f64da))
+- 将所有参数默认值显式集中到 schema.ts ([78f7b95](https://github.com/powerfullz/override-rules/commit/78f7b95edcc655ddecf36fa61ef05fee8d848fa5))
+- 将 adblock 选项目命名为 adblockSource ([ee2d1f8](https://github.com/powerfullz/override-rules/commit/ee2d1f8a9475ac79c9f305e83b249fb5d2dc16a7))
+- 统一使用 ADBlock 规则集名称，按 adblock 级别替换下载源 ([e796fec](https://github.com/powerfullz/override-rules/commit/e796fecb12f7cde7dd1cfeb1fd6f644610889b6f))
+- 简化 adblock 规则组装逻辑 ([34171bd](https://github.com/powerfullz/override-rules/commit/34171bd98757f3e4b546026c0c0f605d3fa54d4b))
+- 重构 DNS 构建与上游字段继承 ([9a8e739](https://github.com/powerfullz/override-rules/commit/9a8e7395d4a5eff8b00c68f7a1dd6f46e50af582))
 
 
 ### Styling
@@ -60,138 +101,69 @@ way too slow ([27cf234](https://github.com/powerfullz/override-rules/commit/27cf
 ### Testing
 
 - Add new tests for builder/proxies.ts ([e9e6040](https://github.com/powerfullz/override-rules/commit/e9e60409476a04d502b0075483df9e6224c43c78))
-## [2.10.5](https://github.com/powerfullz/override-rules/compare/src-v2.10.4...src-v2.10.5) (2026-12-02)
-
-
-### Bug Fixes
-
-- Remove duplicate https prefix in GFWList URL ([6cb7493](https://github.com/powerfullz/override-rules/commit/6cb749361ae2fc34052f4c9a6b7520f98364a22c))
-## [2.10.4](https://github.com/powerfullz/override-rules/compare/src-v2.10.3...src-v2.10.4) (2026-12-02)
-
-
-### Bug Fixes
-
-- Fix url for AI Services ([875384d](https://github.com/powerfullz/override-rules/commit/875384d7b5ebe29daccd5648239da740debc2d58))
-
-
-### Documentation
-
-- Update docs for `udp` argument ([665df20](https://github.com/powerfullz/override-rules/commit/665df207d41e1239260b81e256aab99ef837c510))
-## [2.10.3](https://github.com/powerfullz/override-rules/compare/src-v2.10.2...src-v2.10.3) (2026-12-02)
-
-
-### Chores
-
-- Update dependencies ([15e2dd0](https://github.com/powerfullz/override-rules/commit/15e2dd0f00b94f1a4fa75b93e7fe8bb6553b4f09))
-
-
-### Documentation
-
-- Refactor some obsolete descriptions ([cde48e2](https://github.com/powerfullz/override-rules/commit/cde48e21a06f04949711dc164c011c1b04ec6511))
-- Update readme ([0f20aaf](https://github.com/powerfullz/override-rules/commit/0f20aaf35b0b14dc946febe3a215c1e267e5b9c0))
-
-
-### Features
-
-- Add new domain list for AI Services ([cc7bb91](https://github.com/powerfullz/override-rules/commit/cc7bb914e96e9993b76790a23dde1846540a0653))
-- Support overwriting `udp` attribute ([04e54dd](https://github.com/powerfullz/override-rules/commit/04e54dd9123a77e863b0eea3f437ee6b786a181d))
-## [2.10.2](https://github.com/powerfullz/override-rules/compare/src-v2.10.1...src-v2.10.2) (2026-11-25)
-
-
-### Bug Fixes
-
-- Delete `snssdk.com` for douyin to function correctly ([3e64065](https://github.com/powerfullz/override-rules/commit/3e6406513f0fe17ef4206e8f37e9a5827e531ee6))
-- Drop nameless proxy nodes at analysis boundary ([b724ac4](https://github.com/powerfullz/override-rules/commit/b724ac40881ed61064c3be502797c6a553abbb14))
-- Add vscode download domain to avoid slow download speed ([57ddf3c](https://github.com/powerfullz/override-rules/commit/57ddf3c92870950c8c7a10c2e7cc3403f54a88f1))
-
-
-### Chores
-
-- Enable no-unnecessary-type-conversion lint rule ([f686a94](https://github.com/powerfullz/override-rules/commit/f686a94f6bec06c109ea70b029f72c58a3338897))
-- Update dependencies ([218e2c1](https://github.com/powerfullz/override-rules/commit/218e2c18f25db8cc71345a3158cb7fc0b7f04b54))
-
-
-### Documentation
-
-- Describe asynchronous YAML generation ([90b92a0](https://github.com/powerfullz/override-rules/commit/90b92a09f9c89f6ab1ddbd001b2ab75c9419e2ec))
-- Fix stale comments in tun config and arg parser ([53438c1](https://github.com/powerfullz/override-rules/commit/53438c16ffcb3753fdef0029af94ab69ae6aeca8))
-
-
-### Performance
-
-- Reuse convert.js VM context in YAML generator ([c2b0f7e](https://github.com/powerfullz/override-rules/commit/c2b0f7eaae07964e4f78f47592a6deea23a9905f))
-
-
-### Refactoring
-
-- Make YAML generator file I/O asynchronous ([bdc8bcb](https://github.com/powerfullz/override-rules/commit/bdc8bcb2e7ec39c06c35330092ee8f250281feac))
-- Remove redundant conversions and defensive checks ([4274e3e](https://github.com/powerfullz/override-rules/commit/4274e3e2035fa0678c8e2ec293cf13e2ad89655f))
-## [2.10.1](https://github.com/powerfullz/override-rules/compare/src-v2.10.0...src-v2.10.1) (2026-11-08)
-
-
-### Bug Fixes
-
-- Adjust default adblock source ([670a0fe](https://github.com/powerfullz/override-rules/commit/670a0fe563b4932e712e7a297d83fb4c7c6eb222))
-
-
-### Documentation
-
-- Document code quality tooling in AGENTS.md ([74b198f](https://github.com/powerfullz/override-rules/commit/74b198f6a73e51efa3fb44323a74522153210348))
-- Update docs ([96f25ee](https://github.com/powerfullz/override-rules/commit/96f25eee62151540fc81886e0d84cd2e79074290))
-- Rewrite `AGENTS.md` ([31c0dc3](https://github.com/powerfullz/override-rules/commit/31c0dc3c7871881c281025d070ff7752eab68e40))
-
-
-### Features
-
-- Add code quality analysis toolchain ([5f346e5](https://github.com/powerfullz/override-rules/commit/5f346e5f3e22d6ccf2f95a420fe26ec7370f379b))
-
-
-### Refactoring
-
-- Fix issues surfaced by static analysis ([9b5aa25](https://github.com/powerfullz/override-rules/commit/9b5aa25a6048e86383fd9c41bf75ea66b85f64da))
-
-
-### Testing
-
 - Pin explicit adblock=0 in config tests ([d6821a1](https://github.com/powerfullz/override-rules/commit/d6821a14cc556a7fc19aca5c08d336c67f6dcb18))
-## [2.10.0](https://github.com/powerfullz/override-rules/compare/src-v2.9.3...src-v2.10.0) (2026-11-05)
-
-
-### Bug Fixes
-
-- 删除 GoogleFCM 相关规则 ([757d8af](https://github.com/powerfullz/override-rules/commit/757d8af57a7e810ff32391e295fd3cea0d7ca023))
-- Adblock=0 时隐藏广告拦截组 ([f24f27f](https://github.com/powerfullz/override-rules/commit/f24f27f20f402f0ab88faf02612572381263537a))
-- 修改`force-dns-mapping`为 `false` ([45e3e77](https://github.com/powerfullz/override-rules/commit/45e3e77e6e9a03a7198f6e7d749ce9c54b989d7d))
+## [2.11.3](https://github.com/powerfullz/override-rules/compare/src-v2.11.2...src-v2.11.3) (2026-12-06)
 
 
 ### Features
 
-- 新增 `adblock` 参数并修复非 regex 模式下服务组 include-all 问题 ([e12b452](https://github.com/powerfullz/override-rules/commit/e12b4526baacea44edb1f69b0c8a36a185ee6ab6))
-
-
-### Refactoring
-
-- 将所有参数默认值显式集中到 schema.ts ([78f7b95](https://github.com/powerfullz/override-rules/commit/78f7b95edcc655ddecf36fa61ef05fee8d848fa5))
-- 将 adblock 选项目命名为 adblockSource ([ee2d1f8](https://github.com/powerfullz/override-rules/commit/ee2d1f8a9475ac79c9f305e83b249fb5d2dc16a7))
-- 统一使用 ADBlock 规则集名称，按 adblock 级别替换下载源 ([e796fec](https://github.com/powerfullz/override-rules/commit/e796fecb12f7cde7dd1cfeb1fd6f644610889b6f))
-- 简化 adblock 规则组装逻辑 ([34171bd](https://github.com/powerfullz/override-rules/commit/34171bd98757f3e4b546026c0c0f605d3fa54d4b))
-## [2.9.3](https://github.com/powerfullz/override-rules/compare/src-v2.9.2...src-v2.9.3) (2026-11-05)
-
-
-### Bug Fixes
-
-- 继承上游 dns.listen 以保留本地 DNS 监听 ([b9ad42b](https://github.com/powerfullz/override-rules/commit/b9ad42b1d2e47bb379823b7ac7db30644a245c82))
+- 落地节点加入 香港-Wawo | IPV6(前置组自动排除,香港组仍保留 香港-电信) ([d696420](https://github.com/powerfullz/override-rules/commit/d6964204d352cb7ea99d595e318d09acd665e387))
+## [2.11.2](https://github.com/powerfullz/override-rules/compare/src-v2.11.1...src-v2.11.2) (2026-11-23)
 
 
 ### Features
 
-- 将 mtu 默认改为 9000 ([a21d26c](https://github.com/powerfullz/override-rules/commit/a21d26cb6a8f069648335d629f9e05baea12732c))
-## [2.9.2](https://github.com/powerfullz/override-rules/compare/src-v2.9.1...src-v2.9.2) (2026-11-03)
+- 微信消息组加入各地区节点组 ([7a8b151](https://github.com/powerfullz/override-rules/commit/7a8b151571d38bfa809f8f3e797dd9df763b66c4))
+## [2.11.1](https://github.com/powerfullz/override-rules/compare/src-v2.11.0...src-v2.11.1) (2026-11-17)
 
 
-### Refactoring
+### Features
 
-- 重构 DNS 构建与上游字段继承 ([9a8e739](https://github.com/powerfullz/override-rules/commit/9a8e7395d4a5eff8b00c68f7a1dd6f46e50af582))
+- 落地只放 Zouter,前置改为全部其余节点 + DIRECT ([01fa5a7](https://github.com/powerfullz/override-rules/commit/01fa5a79e9caaf0dc074abe27d81ca1b1d8aa322))
+## [2.11.0](https://github.com/powerfullz/override-rules/compare/src-v2.10.3...src-v2.11.0) (2026-12-23)
+
+
+### Features
+
+- 恢复链式代理组,前置代理以 DIRECT 打头供自由组合 ([ad51647](https://github.com/powerfullz/override-rules/commit/ad51647e5b3c66fc3c1cf1334a4716575b23502c))
+## [2.10.3](https://github.com/powerfullz/override-rules/compare/src-v2.10.2...src-v2.10.3) (2026-11-01)
+
+
+### Reverts
+
+- 回滚链式代理(撤销 898df9c/fd1d6d4/05485dd) ([161b80f](https://github.com/powerfullz/override-rules/commit/161b80f3dc00067750f35e2ccf7ecd60f13c8332))
+## [2.10.2](https://github.com/powerfullz/override-rules/compare/src-v2.10.1...src-v2.10.2) (2026-11-01)
+
+
+### Bug Fixes
+
+- Correct chain node names and front proxy membership ([05485dd](https://github.com/powerfullz/override-rules/commit/05485dd2927ecf8c1f12667bac5ebf72f8958e44))
+## [2.10.1](https://github.com/powerfullz/override-rules/compare/src-v2.10.0...src-v2.10.1) (2026-11-01)
+
+
+### Features
+
+- Enable chain proxy (landing: HK-Wawo + KR-Hosthatch, front: US nodes + DIRECT) ([fd1d6d4](https://github.com/powerfullz/override-rules/commit/fd1d6d4f6f005984caab0bd8a3daaad9409d0b20))
+- Add chain param to tag landing nodes by name keyword ([898df9c](https://github.com/powerfullz/override-rules/commit/898df9c0ae57893dba8561c4d1af84a7e1e36d47))
+## [2.10.0](https://github.com/powerfullz/override-rules/compare/src-v2.9.1...src-v2.10.0) (2026-10-27)
+
+
+### Chores
+
+- Drop now-unused buildList import in proxy_groups ([227911b](https://github.com/powerfullz/override-rules/commit/227911bb4ab487378b84e925cb344c8c3f3dc866))
+
+
+### Features
+
+- Use wool_scripts wechat icon for WeChat group ([1261ccf](https://github.com/powerfullz/override-rules/commit/1261ccf7a2ab33c7db78a014d80045bb7fbf54df))
+- WeChat group defaults to DIRECT ([eeb4712](https://github.com/powerfullz/override-rules/commit/eeb47125c5557920a9b21aba7fa605ef1c52714c))
+- Add WeChat group, keep HK manual-select and per-node KR group ([f4eef5c](https://github.com/powerfullz/override-rules/commit/f4eef5cdac1d09fe640f2c008c16f75f43a3d183))
+- Sync upstream 2.9.1, keep only polymarket customisation ([269e7b6](https://github.com/powerfullz/override-rules/commit/269e7b6504f97e354c8e20b1c8bd1c0c22c227ba))
+
+
+### Other
+
+- Sync upstream override-rules 2.9.1 (fork customisations: WeChat group, HK select, threshold=1, polymarket, @dist purge) ([fb59397](https://github.com/powerfullz/override-rules/commit/fb59397fa96e0982d92d31412bd8f7ec6ea95b0e))
 ## [2.9.1](https://github.com/powerfullz/override-rules/compare/src-v2.9.0...src-v2.9.1) (2026-10-25)
 
 
@@ -219,6 +191,8 @@ way too slow ([27cf234](https://github.com/powerfullz/override-rules/commit/27cf
 - 同步服务组扁平化说明 ([2c20198](https://github.com/powerfullz/override-rules/commit/2c20198dc41842839f41f866f8d5e3564f440c2c))
 - 同步展平模式手动选择组说明 ([044a25a](https://github.com/powerfullz/override-rules/commit/044a25ac130f5ce4f9cdd244c6cdebe7d4a0e40c))
 - 说明空代理组兜底行为 ([81d4920](https://github.com/powerfullz/override-rules/commit/81d4920d840c5ab094be8eea6448b82788fcec27))
+- 同步地区组展平行为说明 ([bbd556d](https://github.com/powerfullz/override-rules/commit/bbd556d0566559da669499ec0e878aa7440a76e5))
+- 定稿地区组展平方案 (issue #64) ([7e96280](https://github.com/powerfullz/override-rules/commit/7e96280caa1542afb50121b6d6b994dd214e90b0))
 
 
 ### Features
@@ -226,6 +200,7 @@ way too slow ([27cf234](https://github.com/powerfullz/override-rules/commit/27cf
 - 静态资源组优先使用低倍率节点 ([8c5a40b](https://github.com/powerfullz/override-rules/commit/8c5a40b519d896cba1f4578c81459aed650b4516))
 - 展平模式下服务组直接使用节点候选 ([7f6adc2](https://github.com/powerfullz/override-rules/commit/7f6adc21f9c74e5b30e9a7f4b75711421f93605f))
 - 展平模式移除手动选择组 ([209bcf6](https://github.com/powerfullz/override-rules/commit/209bcf6f38cdbc352be7e1995794eb47e64bb9ad))
+- 展平不足两个地区的代理组结构 ([e59519d](https://github.com/powerfullz/override-rules/commit/e59519dfe20ccad351a2bd1003a73beb7b542b02))
 
 
 ### Other
@@ -255,18 +230,7 @@ way too slow ([27cf234](https://github.com/powerfullz/override-rules/commit/27cf
 
 - Add `.editorconfig` ([9a78daa](https://github.com/powerfullz/override-rules/commit/9a78daa6d70aaf81bec81b9ae1294727a22716ad))
 - 去除 AI Sop 词语 ([8cc4db8](https://github.com/powerfullz/override-rules/commit/8cc4db81f5507c2fb09503b87df661633f6a2ab7))
-
-
-### Documentation
-
-- 同步地区组展平行为说明 ([bbd556d](https://github.com/powerfullz/override-rules/commit/bbd556d0566559da669499ec0e878aa7440a76e5))
-- 定稿地区组展平方案 (issue #64) ([7e96280](https://github.com/powerfullz/override-rules/commit/7e96280caa1542afb50121b6d6b994dd214e90b0))
-
-
-### Features
-
-- 展平不足两个地区的代理组结构 ([e59519d](https://github.com/powerfullz/override-rules/commit/e59519dfe20ccad351a2bd1003a73beb7b542b02))
-## [2.8.0](https://github.com/powerfullz/override-rules/compare/src-v2.7.6...src-v2.8.0) (2026-10-20)
+## [2.8.0](https://github.com/powerfullz/override-rules/compare/src-v2.5.15...src-v2.8.0) (2026-10-20)
 
 
 ### Bug Fixes
@@ -288,13 +252,19 @@ way too slow ([27cf234](https://github.com/powerfullz/override-rules/commit/27cf
 ### Testing
 
 - 添加核心逻辑单元测试 ([9902b55](https://github.com/powerfullz/override-rules/commit/9902b55a85edc20a59e15b41bf4cdaf83836b156))
+## [2.5.15](https://github.com/powerfullz/override-rules/compare/src-v2.7.6...src-v2.5.15) (2026-09-21)
+
+
+### Features
+
+- Remove Zoom proxy group ([529c3e6](https://github.com/powerfullz/override-rules/commit/529c3e69f79084e8fa288ace1d9ac140d8a5a140))
 ## [2.7.6](https://github.com/powerfullz/override-rules/compare/src-v2.7.5...src-v2.7.6) (2026-09-16)
 
 
 ### Bug Fixes
 
 - 升级 brace-expansion 至 5.0.12 修复高危 DoS 告警 ([ba5d324](https://github.com/powerfullz/override-rules/commit/ba5d32433da3746ec75d6fbe404c123efc251242))
-## [2.7.5](https://github.com/powerfullz/override-rules/compare/src-v2.7.4...src-v2.7.5) (2026-09-16)
+## [2.7.5](https://github.com/powerfullz/override-rules/compare/src-v2.5.14...src-v2.7.5) (2026-09-16)
 
 
 ### Build
@@ -328,6 +298,12 @@ way too slow ([27cf234](https://github.com/powerfullz/override-rules/commit/27cf
 - Refine eslint.config.mjs to improve linting rules
 - Optimize package-lock.json and package.json for dependencies ([9abb81a](https://github.com/powerfullz/override-rules/commit/9abb81a06d884a3566b5382674584959b5c8a249))
 - Agent Host changes for agents/typescript-7-migration-and-dependencies ([d0eadd9](https://github.com/powerfullz/override-rules/commit/d0eadd9dedeabfe992f13ae9b5353436afbfee6a))
+## [2.5.14](https://github.com/powerfullz/override-rules/compare/src-v2.7.4...src-v2.5.14) (2026-09-16)
+
+
+### Other
+
+- Add bitget.com to Crypto list ([dc36a83](https://github.com/powerfullz/override-rules/commit/dc36a832890285787bc70fd09c356ddbc4f57a58))
 ## [2.7.4](https://github.com/powerfullz/override-rules/compare/src-v2.7.3...src-v2.7.4) (2026-09-09)
 
 
@@ -335,7 +311,7 @@ way too slow ([27cf234](https://github.com/powerfullz/override-rules/commit/27cf
 
 - Quic 参数的逻辑写反了
 Fixes #66 ([c149a40](https://github.com/powerfullz/override-rules/commit/c149a400b33b4fe14cef9764bea1f53ff167a4e7))
-## [2.7.3](https://github.com/powerfullz/override-rules/compare/src-v2.7.2...src-v2.7.3) (2026-09-08)
+## [2.7.3](https://github.com/powerfullz/override-rules/compare/src-v2.5.13...src-v2.7.3) (2026-09-08)
 
 
 ### Bug Fixes
@@ -352,6 +328,12 @@ Fixes #66 ([c149a40](https://github.com/powerfullz/override-rules/commit/c149a40
 ### Other
 
 - Update readme ([b503979](https://github.com/powerfullz/override-rules/commit/b5039799646aedbcb53fac1323c8f852da536b93))
+## [2.5.13](https://github.com/powerfullz/override-rules/compare/src-v2.7.2...src-v2.5.13) (2026-09-07)
+
+
+### Other
+
+- 香港节点组固定为 select 手动选择 ([a9d802d](https://github.com/powerfullz/override-rules/commit/a9d802d69bcc3c47ed946c6b209a03a31845ed20))
 ## [2.7.2](https://github.com/powerfullz/override-rules/compare/src-v2.7.1...src-v2.7.2) (2026-08-21)
 
 
@@ -382,7 +364,7 @@ Fixes #66 ([c149a40](https://github.com/powerfullz/override-rules/commit/c149a40
 ### Features
 
 - Remove SSH proxy group ([582f322](https://github.com/powerfullz/override-rules/commit/582f3229ad32a0b0016a98435a344642b2753f10))
-## [2.6.0](https://github.com/powerfullz/override-rules/compare/src-v2.5.6...src-v2.6.0) (2026-08-20)
+## [2.6.0](https://github.com/powerfullz/override-rules/compare/src-v2.5.12...src-v2.6.0) (2026-08-20)
 
 
 ### Documentation
@@ -394,17 +376,59 @@ Fixes #66 ([c149a40](https://github.com/powerfullz/override-rules/commit/c149a40
 
 - 完善 Tailscale 功能 ([7971888](https://github.com/powerfullz/override-rules/commit/797188846865de703d5f9b2990a55afa92a08389))
 - 增加 tailscale 分流雏形 ([a77954b](https://github.com/powerfullz/override-rules/commit/a77954b54d505ebafbeb4291134aa2fea9822cbb))
+- 为手动选择代理组完整书写节点名称 ([de96f23](https://github.com/powerfullz/override-rules/commit/de96f230d688fdaa5106e9a7ac5372e061de57c8))
 
 
 ### Other
 
 - 优化 tailscale 分组显示 ([a9b65f3](https://github.com/powerfullz/override-rules/commit/a9b65f37146d92dd8a8612378ee991c7e96b96dd))
-## [2.5.6](https://github.com/powerfullz/override-rules/compare/src-v2.5.5...src-v2.5.6) (2026-08-14)
+## [2.5.12](https://github.com/powerfullz/override-rules/compare/src-v2.5.11...src-v2.5.12) (2026-08-14)
 
 
 ### Features
 
-- 为手动选择代理组完整书写节点名称 ([de96f23](https://github.com/powerfullz/override-rules/commit/de96f230d688fdaa5106e9a7ac5372e061de57c8))
+- Zoom 自动分流(Zoom.list 规则集:zoom.us/com/com.cn/gov)→ Zoom 代理组 ([38f9cc4](https://github.com/powerfullz/override-rules/commit/38f9cc4de95135ac01772e854032e0c0a5596a6e))
+## [2.5.11](https://github.com/powerfullz/override-rules/compare/src-v2.5.10...src-v2.5.11) (2026-08-14)
+
+
+### Features
+
+- 新增 Zoom 代理组(日本/韩国/美国/香港/DIRECT),自托管品牌图标 ([8c10940](https://github.com/powerfullz/override-rules/commit/8c10940c30ce61ccf3d0a0a9a724fc9661d543f6))
+## [2.5.10](https://github.com/powerfullz/override-rules/compare/src-v2.5.9...src-v2.5.10) (2026-08-08)
+
+
+### Refactoring
+
+- 移除 polymarket 内联规则,域名统一收敛到 ruleset/Crypto.list ([3ecd36f](https://github.com/powerfullz/override-rules/commit/3ecd36fd268e74d777feb6b3ce8ce5608bbc5ac4))
+## [2.5.9](https://github.com/powerfullz/override-rules/compare/src-v2.5.8...src-v2.5.9) (2026-08-08)
+
+
+### Features
+
+- Polymarket 域名内联进规则列表,不依赖 rule-provider 24h 轮询即时生效 ([c6effe6](https://github.com/powerfullz/override-rules/commit/c6effe605e3413c269e8186346a1fba554f8ebac))
+## [2.5.8](https://github.com/powerfullz/override-rules/compare/src-v2.5.7...src-v2.5.8) (2026-08-08)
+
+
+### CI
+
+- Purge 增加 @dist 精确变体,修复版本化缓存清不掉的问题 ([6fb9de3](https://github.com/powerfullz/override-rules/commit/6fb9de3b19aa5a5e73f09828880bc2b67b710366))
+
+
+### Features
+
+- 加密货币组补全 Polymarket 官方域名(poly.market/polymarket.app/polymarket.gg) ([311ccb1](https://github.com/powerfullz/override-rules/commit/311ccb1c4028ae539c6e819b5ea71c54d4402ac0))
+## [2.5.7](https://github.com/powerfullz/override-rules/compare/src-v2.5.6...src-v2.5.7) (2026-08-08)
+
+
+### Features
+
+- 加密货币组加入 Polymarket 域名;修复规则集/图标 URL 指向上游问题(改为本 fork @main);发布流程增加规则集 CDN purge ([f1146ec](https://github.com/powerfullz/override-rules/commit/f1146ecf10d10f12eba9dd8f86522414ba165073))
+## [2.5.6](https://github.com/powerfullz/override-rules/compare/src-v2.5.5...src-v2.5.6) (2026-08-08)
+
+
+### Features
+
+- 默认 threshold 改为 1,自建单节点地区也生成分组 ([b3b8372](https://github.com/powerfullz/override-rules/commit/b3b8372845691d3618cc4fd8d331cda5cd330f2c))
 ## [2.5.5](https://github.com/powerfullz/override-rules/compare/src-v2.5.4...src-v2.5.5) (2026-06-30)
 
 
