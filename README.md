@@ -4,29 +4,30 @@
 
 [![](https://data.jsdelivr.com/v1/package/gh/powerfullz/override-rules/badge?style=rounded)](https://www.jsdelivr.com/package/gh/powerfullz/override-rules)
 
-本仓库为 Mihomo/Substore 设计，提供高效、灵活的覆写规则（**不建议用于 Stash**）。核心特色如下：
+本仓库为 Mihomo/Substore 设计，提供高效、灵活的覆写规则（**不建议用于 Stash**）。
 
-* 集成 [SukkaW/Surge](https://github.com/SukkaW/Surge) 与 [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters) 等优质规则，兼容性强，覆盖面广。
-* 针对 Truth Social、E-Hentai、TikTok、加密货币等场景，新增专用分流规则，满足多样化需求。
-* 精简冗余，结构清晰，维护便捷。
-* 深度融合 [Loyalsoldier/v2ray-rules-dat](https://github.com/Loyalsoldier/v2ray-rules-dat) GeoSite/GeoIP，分流更精准。
-* IP 规则默认添加 `no-resolve`，有效减少本地 DNS 解析，提升速度与隐私。
-* 动态覆写：自动识别节点国家/地区，仅生成实际存在的分组，节点名称实时枚举，配置更智能。
+* 集成 [SukkaW/Surge](https://github.com/SukkaW/Surge)、[Cats-Team/AdRules](https://adrules.top/)、[秋风广告规则](https://awavenue.top/)、 [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters) 等优质规则，兼容性强，覆盖面广。
+* 对于支持传入参数的客户端，如 SubStore，提供了如`adblock`、`grouptype`等多种参数，无须更改脚本文件即可通过传入参数改变脚本行为，随心定制输出。
+* 针对 Truth Social、E-Hentai、TikTok、加密货币等场景，新增专用分流规则，使用更方便。
+* 定期精简冗余规则，目录结构清晰，维护便捷。
+* 尽可能使用 [domain-list-community](https://github.com/v2fly/domain-list-community) 等社区维护列表 GeoSite/GeoIP，规则列表采用`rule-providers`引入，独立于配置文件订阅更新，即使不更新订阅分流规则也能与时俱进。
+* IP 规则默认添加 `no-resolve`，有效减少本地 DNS 解析，提升上网速度，防止 DNS 泄露。
+* 动态覆写：自动识别节点国家/地区，根据传入的`threshold`参数量身定制国家/地区节点组，配置更智能。
 
-> 本项目为本人自用，欢迎交流建议（Issue/PR）。如无特殊反馈，将优先满足个人需求与体验优化。
+本项目为本人自用，欢迎交流建议（Issue/PR）。如无反馈，将优先满足个人需求以及修复自己在日常使用中发现的问题。
 
 ## 本 fork 相对上游的定制
 
-基于上游 `powerfullz/override-rules` 2.9.1，仅保留以下差异：
+基于上游 `powerfullz/override-rules` 2.10.7，仅保留以下差异：
 
 * **「微信消息」组**：`select`，候选 `DIRECT`（首位 = 默认直连）/ 各地区节点组 / `选择代理`，位置紧随「搜狗输入法」；规则集取 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) 的 Clash 版 WeChat 列表，`RULE-SET,WeChat` 紧随 `SogouInput`
 * **香港节点组固定 `select`**（手动选择），其余地区组仍随 `grouptype` 参数
 * **`threshold` 默认 1**：单节点地区（如只有一台的韩国）也单独成组
 * **polymarket 内联**：`polymarket.com` / `.cash` / `.app` / `.gg` / `poly.market` 直接写进「加密货币」组（GEOSITE 未收录）
-* **链式代理**：落地节点放「日本-Zouter」+「香港-Wawo | IPV6」两个（`chain-keyword` 名称匹配 + `chain-server` 的 `server:port` 精确匹配，改名不失效），可在「落地节点」组里切换出口；「前置代理」组 = `DIRECT`（首位，默认不链）+ 其余全部非落地节点；同机多入站必须用 `IP:端口` 定位（Zouter 的 11160 是落地、29629 是香港-电信；Wawo 的 23454 是落地、29629 是电信中转，均**不可**只写 IP）
+* **链式代理**：落地节点放「日本-Zouter」+「香港-Wawo | IPV6」两个（`chain` 名称匹配 + `chain-server` 的 `server:port` 精确匹配，改名不失效），可在「落地节点」组里切换出口；「前置代理」组 = `DIRECT`（首位，默认不链）+ 其余全部非落地节点；同机多入站必须用 `IP:端口` 定位（Zouter 的 11160 是落地、29629 是香港-电信；Wawo 的 23454 是落地、29629 是电信中转，均**不可**只写 IP）
 * **release workflow 额外 purge `@dist` 精确变体**，保证客户端使用的链接即时拿到新构建
 
-[点击访问 Forgejo 上的镜像](https://git.l3zc.com/powerfullz/override-rules)
+[点击访问 GitLab 上的镜像](https://git.l3zc.com/powerfullz/override-rules)
 
 ### AFF
 
@@ -76,8 +77,10 @@
 *   `regex`：各国家/地区代理组与分组模式下的「手动选择」组改用 `include-all` 模式，由 Mihomo 内核在运行时动态填充节点（地区组再附加正则 `filter`）；展平模式下的各服务组也直接使用同一套展平节点候选（`regex=true` 时为 `include-all`，并通过 `exclude-filter` 排除落地节点与 Tailscale 节点），而非在脚本执行时枚举节点名称（默认 false）[^regex]
 *   `tun`：启用 TUN 模式（gvisor 栈，自动配置路由排除地址与 DNS 劫持，默认 false）
 *   `threshold`：国家/地区节点数量小于该值时不显示分组（**本 fork 默认 1**，上游默认 2）；过滤后不足 2 个地区时自动展平，不再生成地区组
-*   `chain`：链式代理，逗号分隔的节点名关键词；命中关键词的节点会被打上 `dialer-proxy: "前置代理"`，从而生成「前置代理」/「落地节点」两组（默认空 = 不启用）。**Clash Party 无法传参，启用需写进 `src/args/schema.ts` 的 `chainKeywords` 默认值**
+*   `chain`：链式代理，逗号分隔的节点名关键词；命中关键词的节点会被打上 `dialer-proxy: "前置代理"`，从而生成「前置代理」/「落地节点」两组（默认空 = 不启用）。**Clash Party 无法传参，启用需写进 `args/schema.ts` 的 `chainKeywords` 默认值**
 *   `chain-server`：同上，但按节点 `server:port` 精确匹配落地节点（节点改名不失效；同一台机器多入站时必须写端口）；默认值在 `chainServers`
+*   `adblock`：去广告规则（0=关闭，1=adrules.top，2=217heidai，3=AWAvenue，默认 3）
+*   `udp`：调整节点 UDP 参数（0=强制关闭，1=保持原样，2=强制开启，默认 1）[^udp]
 
 > **向后兼容**：旧的 `loadbalance` 参数仍然可用。当 `grouptype` 未指定时，`loadbalance=true` 等价于 `grouptype=2`，`loadbalance=false` 等价于 `grouptype=1`。
 
@@ -85,8 +88,9 @@
 
 [^quic]: 默认屏蔽了 QUIC 流量防止节点 UDP 性能不佳影响上网体验，如果确信节点质量良好，建议设置为 true。
 [^regex]: 默认情况下覆写脚本会直接把节点都筛选好，如果想让内核来筛（比如，你在 Clash Party 客户端里额外添加了自建节点，想直接通过正则表达式筛选进入配置文件）那就打开吧。展平模式下同样使用 `include-all`，并通过 `exclude-filter` 排除落地节点与 Tailscale 节点，避免链式代理形成循环，也避免 Tailscale 混入通用选择列表。
+[^udp]: 仅改写输出配置中各节点的 `udp` 字段，不改变分流规则：`quic=false`（默认）时仍会拦截 UDP 443 的 QUIC 流量，`udp=2` 不会绕过该规则。`udp=0` 会使依赖 UDP 的应用（如游戏、语音通话）无法经由代理传输；hysteria2、TUIC、WireGuard 等本身以 UDP 承载的协议通常忽略该字段，无法借此关闭其底层 UDP 传输。非法取值（如 `udp=4`、`udp=true`）回退为默认值 1。该参数仅对 JS 动态覆写生效：静态 YAML 产物不包含 `proxies`，不受其影响。
 
-说明：支持字符串 true/false 或 1/0；。注：预生成的 YAML 格式覆写（`yamls/` 目录）固定使用正则模式，不受此参数影响。
+说明：布尔参数支持字符串 true/false 或 1/0；`grouptype`、`adblock`、`udp` 为多态数字参数，只接受各自说明中的取值。注：预生成的 YAML 格式覆写（`yamls/` 目录）固定使用正则模式，不受 `regex` 参数影响。
 
 [^fn2]: 无特殊需求不要启用，否则会造成[移动设备异常耗电问题](https://github.com/vernesong/OpenClash/issues/2614)。
 
@@ -158,22 +162,17 @@ proxies:
 文件命名规则依据支持的开关参数穷举，格式如下：
 
 ```text
-config_gt-{0|1|2}_ipv6-{0|1}_full-{0|1}_keepalive-{0|1}_fakeip-{0|1}_quic-{0|1}_tun-{0|1}.yaml
+config_gt-{0|1|2}_adblock-{0|1|2|3}_ipv6-{0|1}_full-{0|1}_keepalive-{0|1}_fakeip-{0|1}_quic-{0|1}_tun-{0|1}.yaml
 ```
 
 **获取示例（开启 full，其余关闭）：**
 ```text
-https://cdn.jsdelivr.net/gh/powerfullz/override-rules/yamls/config_gt-0_ipv6-0_full-1_keepalive-0_fakeip-0_quic-0_tun-0.yaml
+https://cdn.jsdelivr.net/gh/powerfullz/override-rules/yamls/config_gt-0_adblock-0_ipv6-0_full-1_keepalive-0_fakeip-0_quic-0_tun-0.yaml
 ```
 
 **固定版本获取示例：**
 ```text
-https://cdn.jsdelivr.net/gh/powerfullz/override-rules@v0.1.0/yamls/config_gt-0_ipv6-0_full-1_keepalive-0_fakeip-0_quic-0_tun-0.yaml
-```
-
-如果使用镜像：
-```text
-https://git.l3zc.com/powerfullz/override-rules/raw/branch/dist/yamls/config_gt-0_ipv6-0_full-1_keepalive-0_fakeip-0_quic-0_tun-0.yaml
+https://cdn.jsdelivr.net/gh/powerfullz/override-rules@v0.1.0/yamls/config_gt-0_adblock-0_ipv6-0_full-1_keepalive-0_fakeip-0_quic-0_tun-0.yaml
 ```
 
 *注：CI 仅套用了一份虚拟的 `fake_proxies.json` 来模拟生成 YAML，因此它无法像 JS 动态脚本那样根据你的实际节点智能生成专属分组策略，只能保守地包含常用的国家/地区。为了最高效的分流体验，仍强烈推荐使用 JS 覆写。*
