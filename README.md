@@ -16,6 +16,17 @@
 
 本项目为本人自用，欢迎交流建议（Issue/PR）。如无反馈，将优先满足个人需求以及修复自己在日常使用中发现的问题。
 
+## 本 fork 相对上游的定制
+
+基于上游 `powerfullz/override-rules` 2.10.7，仅保留以下差异：
+
+* **「微信消息」组**：`select`，候选 `DIRECT`（首位 = 默认直连）/ 各地区节点组 / `选择代理`，位置紧随「搜狗输入法」；规则集取 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) 的 Clash 版 WeChat 列表，`RULE-SET,WeChat` 紧随 `SogouInput`
+* **香港节点组固定 `select`**（手动选择），其余地区组仍随 `grouptype` 参数
+* **`threshold` 默认 1**：单节点地区（如只有一台的韩国）也单独成组
+* **polymarket 内联**：`polymarket.com` / `.cash` / `.app` / `.gg` / `poly.market` 直接写进「加密货币」组（GEOSITE 未收录）
+* **链式代理**：落地节点放「日本-Zouter」+「香港-Wawo | IPV6」两个（`chain` 名称匹配 + `chain-server` 的 `server:port` 精确匹配，改名不失效），可在「落地节点」组里切换出口；「前置代理」组 = `DIRECT`（首位，默认不链）+ 其余全部非落地节点；同机多入站必须用 `IP:端口` 定位（Zouter 的 11160 是落地、29629 是香港-电信；Wawo 的 23454 是落地、29629 是电信中转，均**不可**只写 IP）
+* **release workflow 额外 purge `@dist` 精确变体**，保证客户端使用的链接即时拿到新构建
+
 [点击访问 GitLab 上的镜像](https://git.l3zc.com/powerfullz/override-rules)
 
 ### AFF
@@ -65,7 +76,9 @@
 *   `quic`：允许 QUIC 流量（UDP 443，默认 false）[^quic]
 *   `regex`：各国家/地区代理组与分组模式下的「手动选择」组改用 `include-all` 模式，由 Mihomo 内核在运行时动态填充节点（地区组再附加正则 `filter`）；展平模式下的各服务组也直接使用同一套展平节点候选（`regex=true` 时为 `include-all`，并通过 `exclude-filter` 排除落地节点与 Tailscale 节点），而非在脚本执行时枚举节点名称（默认 false）[^regex]
 *   `tun`：启用 TUN 模式（gvisor 栈，自动配置路由排除地址与 DNS 劫持，默认 false）
-*   `threshold`：国家/地区节点数量小于该值时不显示分组（默认 2）；过滤后不足 2 个地区时自动展平，不再生成地区组
+*   `threshold`：国家/地区节点数量小于该值时不显示分组（**本 fork 默认 1**，上游默认 2）；过滤后不足 2 个地区时自动展平，不再生成地区组
+*   `chain`：链式代理，逗号分隔的节点名关键词；命中关键词的节点会被打上 `dialer-proxy: "前置代理"`，从而生成「前置代理」/「落地节点」两组（默认空 = 不启用）。**Clash Party 无法传参，启用需写进 `args/schema.ts` 的 `chainKeywords` 默认值**
+*   `chain-server`：同上，但按节点 `server:port` 精确匹配落地节点（节点改名不失效；同一台机器多入站时必须写端口）；默认值在 `chainServers`
 *   `adblock`：去广告规则（0=关闭，1=adrules.top，2=217heidai，3=AWAvenue，默认 3）
 *   `udp`：调整节点 UDP 参数（0=强制关闭，1=保持原样，2=强制开启，默认 1）[^udp]
 

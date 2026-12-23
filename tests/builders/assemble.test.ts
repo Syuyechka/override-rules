@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { buildFeatureFlags } from "../../args/parse";
+import { applyChainTag } from "../../analysis/chain";
 import { analyzeNodes } from "../../analysis/classify";
 import { buildBaseLists } from "../../builders/base-lists";
 import { assembleConfig } from "../../builders/assemble";
@@ -15,6 +16,7 @@ import type { ScriptArgs } from "../../types/args";
 function run(args: ScriptArgs, config: ClashConfig): ClashConfig {
 	const flags = buildFeatureFlags(args);
 	const proxies = config.proxies ?? [];
+	applyChainTag(proxies, flags.chainKeywords, flags.chainServers);
 	const nodes = analyzeNodes(proxies, flags.countryThreshold);
 	const lists = buildBaseLists({
 		landing: nodes.landing,
@@ -214,6 +216,32 @@ describe("assembleConfig", () => {
 			PROXY_GROUPS.LANDING,
 			PROXY_GROUPS.LOW_COST,
 		]);
+	});
+
+	it("前置代理组 = DIRECT + 全部非落地节点，且不含落地节点（本 fork 定制）", () => {
+		const result = run(
+			{},
+			{
+				proxies: [
+					{ name: "香港01" },
+					{ name: "美国01" },
+					{ name: "美国02" },
+					{ name: "日本01" },
+					{ name: "落地A", "dialer-proxy": "前置代理" },
+				],
+			}
+		);
+
+		// DIRECT 在首位 = 默认不链；需要链式时手动切到某个前置节点
+		assert.deepEqual(group(result, PROXY_GROUPS.FRONT_PROXY)?.proxies, [
+			"DIRECT",
+			"香港01",
+			"美国01",
+			"美国02",
+			"日本01",
+		]);
+		assert.equal(group(result, PROXY_GROUPS.FRONT_PROXY)?.type, "select");
+		assert.deepEqual(group(result, PROXY_GROUPS.LANDING)?.proxies, ["落地A"]);
 	});
 
 	it("只有台湾时服务组不引用未生成的地区组", () => {

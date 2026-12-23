@@ -7,7 +7,8 @@
  * - 代理组模板：`templates/proxy-group.ts`
  */
 
-import { countriesMeta } from "../data/countries";
+import { countriesMeta, COUNTRY_KEYS } from "../data/countries";
+import { buildFrontProxyCandidates } from "../data/front-proxy";
 import { countryGroupName, PROXY_GROUPS } from "../data/group-names";
 import { ICONS } from "../data/icons";
 import { LOW_COST_NODE_MATCHER } from "../data/low-cost";
@@ -46,7 +47,7 @@ function buildFrontGroups(ctx: GroupBuildContext): Array<ProxyGroup | null> {
 		selectGroup(PROXY_GROUPS.SELECT, ICONS.select, ctx.lists.defaultSelector),
 		buildManualGroup(ctx),
 		ctx.nodes.landing
-			? selectGroup(PROXY_GROUPS.FRONT_PROXY, ICONS.frontProxy, ctx.lists.frontProxySelector)
+			? selectGroup(PROXY_GROUPS.FRONT_PROXY, ICONS.frontProxy, buildFrontProxyCandidates(ctx))
 			: null,
 		ctx.nodes.landing
 			? selectGroup(
@@ -126,7 +127,8 @@ function buildRegionGroups(ctx: GroupBuildContext): Array<ProxyGroup | null> {
 		return buildGroupByType({
 			name: countryGroupName(country),
 			icon: meta.icon,
-			groupType: flags.groupType,
+			// 香港节点固定手动选择(select)，不随全局 grouptype 参数走
+			groupType: country === COUNTRY_KEYS.hongKong ? 0 : flags.groupType,
 			nodeSource,
 		});
 	});
