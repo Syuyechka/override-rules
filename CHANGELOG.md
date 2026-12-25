@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.12.2](https://github.com/powerfullz/override-rules/compare/src-v2.12.1...src-v2.12.2) (2026-12-25)
+
+
+### Features
+
+- Drop inline polymarket rules ([42e9bbd](https://github.com/powerfullz/override-rules/commit/42e9bbdb921a083c9951362ea5649a5c6e9d2244))
 ## [2.12.1](https://github.com/powerfullz/override-rules/compare/src-v2.12.0...src-v2.12.1) (2026-12-25)
 
 
