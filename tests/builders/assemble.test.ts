@@ -395,6 +395,7 @@ describe("assembleConfig", () => {
 		const providers = result["rule-providers"] ?? {};
 		assert.equal(providers.SogouInput, ruleSets.SogouInput);
 		assert.equal(providers.Weibo, ruleSets.Weibo);
+		assert.equal(providers.DouYin, ruleSets.DouYin);
 		assert.equal(result["geodata-mode"], true);
 		assert.ok(result["geox-url"]?.geoip);
 	});

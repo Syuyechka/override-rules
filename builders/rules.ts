@@ -64,6 +64,7 @@ export function buildRules({
 		`DOMAIN-SUFFIX,sinajs.cn,${PROXY_GROUPS.WEIBO}`,
 		ruleSet("Weibo", PROXY_GROUPS.WEIBO),
 		ruleSet("EHentai", PROXY_GROUPS.EHENTAI),
+		ruleSet("DouYin", PROXY_GROUPS.DOUYIN),
 		ruleSet("TikTok", PROXY_GROUPS.TIKTOK),
 		ruleSet("SteamFix", "DIRECT"),
 		`GEOSITE,google-play@cn,DIRECT`,

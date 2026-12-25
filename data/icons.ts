@@ -38,6 +38,7 @@ export const ICONS = {
 	youtube: `${QURE}/YouTube.png`,
 	twitch: `${QURE}/Twitch.png`,
 	netflix: `${QURE}/Netflix.png`,
+	douyin: `${CDN_URL}/gh/Syuyechka/override-rules@main/icons/DouYin.png`,
 	tiktok: `${QURE}/TikTok.png`,
 	spotify: `${QURE}/Spotify.png`,
 	telegram: `${SELF}/Telegram.png`,

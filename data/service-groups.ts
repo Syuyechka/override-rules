@@ -124,6 +124,11 @@ export const serviceGroups: ServiceGroupDef[] = [
 		proxies: (ctx) => ctx.lists.defaultProxies,
 	},
 	{
+		name: PROXY_GROUPS.DOUYIN,
+		icon: ICONS.douyin,
+		proxies: (ctx) => ctx.lists.defaultProxies,
+	},
+	{
 		name: PROXY_GROUPS.TIKTOK,
 		icon: ICONS.tiktok,
 		proxies: (ctx) => ctx.lists.defaultProxies,

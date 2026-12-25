@@ -28,6 +28,7 @@ export const PROXY_GROUPS = {
 	GITHUB: "Github",
 	YOUTUBE: "Youtube",
 	NETFLIX: "Netflix",
+	DOUYIN: "大陆抖音",
 	TIKTOK: "TikTok",
 	SPOTIFY: "Spotify",
 	EHENTAI: "E-Hentai",

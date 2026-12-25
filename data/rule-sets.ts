@@ -49,6 +49,14 @@ export const ruleSets = {
 		url: `${CDN_URL}/gh/powerfullz/override-rules@master/ruleset/TikTok.list`,
 		path: "./ruleset/TikTok.list",
 	},
+	DouYin: {
+		type: "http",
+		behavior: "classical",
+		format: "yaml",
+		interval: 86400,
+		url: `${CDN_URL}/gh/blackmatrix7/ios_rule_script@master/rule/Clash/DouYin/DouYin.yaml`,
+		path: "./ruleset/DouYin.yaml",
+	},
 	EHentai: {
 		type: "http",
 		behavior: "classical",

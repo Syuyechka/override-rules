@@ -69,6 +69,15 @@ describe("buildRules", () => {
 		}
 	});
 
+	it("抖音规则集位于 TikTok 之前", () => {
+		const rules = buildRules({ quicEnabled: true, hasTailscale: false, adblockSource: 0 });
+		const douyinIndex = rules.indexOf("RULE-SET,DouYin,大陆抖音");
+		const tiktokIndex = rules.indexOf("RULE-SET,TikTok,TikTok");
+		assert.ok(douyinIndex > -1, "缺少 DouYin 规则集规则");
+		assert.ok(tiktokIndex > -1, "缺少 TikTok 规则集规则");
+		assert.ok(douyinIndex < tiktokIndex, "DouYin 应在 TikTok 之前");
+	});
+
 	it("adblock>0 时统一引用 ADBlock 与 AdditionalFilter", () => {
 		for (const adblockSource of [1, 2, 3] as const) {
 			const rules = buildRules({ quicEnabled: true, hasTailscale: false, adblockSource });
