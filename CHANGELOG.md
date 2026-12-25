@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.12.1](https://github.com/powerfullz/override-rules/compare/src-v2.12.0...src-v2.12.1) (2026-12-25)
+
+
+### Features
+
+- Route Russian sites and IPs direct ([7515189](https://github.com/powerfullz/override-rules/commit/751518993e438921888bfaf844f907d672dcd4f0))
 ## [2.12.0](https://github.com/powerfullz/override-rules/compare/src-v2.11.3...src-v2.12.0) (2026-12-23)
 
 
