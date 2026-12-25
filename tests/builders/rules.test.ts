@@ -45,6 +45,21 @@ describe("buildRules", () => {
 		assert.ok(!rules.some((rule) => rule.includes("广告拦截")));
 	});
 
+	it("俄罗斯站点与 IP 直连，且 GEOSITE 位于 GFWList 之前", () => {
+		const rules = buildRules({ quicEnabled: true, hasTailscale: false, adblockSource: 0 });
+		const gfwIndex = rules.indexOf("RULE-SET,GFWList,选择代理");
+		for (const rule of [
+			"GEOSITE,category-ru,DIRECT",
+			"GEOSITE,category-bank-ru,DIRECT",
+			"GEOSITE,category-gov-ru,DIRECT",
+		]) {
+			assert.ok(rules.includes(rule), `缺少规则: ${rule}`);
+			assert.ok(rules.indexOf(rule) < gfwIndex, `${rule} 应在 GFWList 之前`);
+		}
+		assert.ok(rules.includes("GEOIP,ru,DIRECT"));
+		assert.equal(rules.at(-1), "MATCH,Final");
+	});
+
 	it("adblock>0 时统一引用 ADBlock 与 AdditionalFilter", () => {
 		for (const adblockSource of [1, 2, 3] as const) {
 			const rules = buildRules({ quicEnabled: true, hasTailscale: false, adblockSource });
