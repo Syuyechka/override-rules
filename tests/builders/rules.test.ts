@@ -60,6 +60,15 @@ describe("buildRules", () => {
 		assert.equal(rules.at(-1), "MATCH,Final");
 	});
 
+	it("微博图片/静态域名走新浪微博组，且位于俄罗斯直连之前", () => {
+		const rules = buildRules({ quicEnabled: true, hasTailscale: false, adblockSource: 0 });
+		const geoipRuIndex = rules.indexOf("GEOIP,ru,DIRECT");
+		for (const rule of ["DOMAIN-SUFFIX,sinaimg.cn,新浪微博", "DOMAIN-SUFFIX,sinajs.cn,新浪微博"]) {
+			assert.ok(rules.includes(rule), `缺少规则: ${rule}`);
+			assert.ok(rules.indexOf(rule) < geoipRuIndex, `${rule} 应在 GEOIP,ru 之前`);
+		}
+	});
+
 	it("adblock>0 时统一引用 ADBlock 与 AdditionalFilter", () => {
 		for (const adblockSource of [1, 2, 3] as const) {
 			const rules = buildRules({ quicEnabled: true, hasTailscale: false, adblockSource });

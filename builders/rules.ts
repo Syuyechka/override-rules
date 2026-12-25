@@ -58,6 +58,10 @@ export function buildRules({
 		`GEOSITE,bahamut,${PROXY_GROUPS.BAHAMUT}`,
 		`GEOSITE,pikpak,${PROXY_GROUPS.PIKPAK}`,
 		`GEOSITE,twitter,${PROXY_GROUPS.TWITTER}`,
+		// 微博图片/静态域名：上游 Weibo.list 只含 weibo.cn/weibo.com/weibo.com.cn，
+		// 图片域名会被本地 DNS 解析到海外 CDN 边缘（如莫斯科），进而命中 GEOIP,ru 直连而不可达
+		`DOMAIN-SUFFIX,sinaimg.cn,${PROXY_GROUPS.WEIBO}`,
+		`DOMAIN-SUFFIX,sinajs.cn,${PROXY_GROUPS.WEIBO}`,
 		ruleSet("Weibo", PROXY_GROUPS.WEIBO),
 		ruleSet("EHentai", PROXY_GROUPS.EHENTAI),
 		ruleSet("TikTok", PROXY_GROUPS.TIKTOK),
