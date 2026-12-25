@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.12.5](https://github.com/powerfullz/override-rules/compare/src-v2.12.4...src-v2.12.5) (2026-12-25)
+
+
+### Chores
+
+- Use Qure TikTok_2 icon for douyin group ([16f9663](https://github.com/powerfullz/override-rules/commit/16f9663ab6f048872662e24f502d83931c0ea065))
 ## [2.12.4](https://github.com/powerfullz/override-rules/compare/src-v2.12.3...src-v2.12.4) (2026-12-25)
 
 
