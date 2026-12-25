@@ -19,6 +19,12 @@ describe("buildFeatureFlags", () => {
 		assert.equal(flags.adblockSource, ARG_DEFAULTS.adblockSource);
 	});
 
+	it("默认链式打标包含 Buyvm-anytls 落地节点", () => {
+		const flags = buildFeatureFlags({});
+		assert.ok(flags.chainKeywords.includes("美国-Buyvm-anytls"));
+		assert.ok(flags.chainServers.includes("209.141.34.182:443"));
+	});
+
 	it("解析 grouptype 的合法取值", () => {
 		assert.equal(buildFeatureFlags({ grouptype: "0" }).groupType, 0);
 		assert.equal(buildFeatureFlags({ grouptype: "1" }).groupType, 1);
