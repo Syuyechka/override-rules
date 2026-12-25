@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.12.6](https://github.com/powerfullz/override-rules/compare/src-v2.12.5...src-v2.12.6) (2026-12-25)
+
+
+### Features
+
+- Add buyvm-anytls to landing nodes ([6d716a5](https://github.com/powerfullz/override-rules/commit/6d716a5bad38b608403f66110778aacecc6ab88f))
 ## [2.12.5](https://github.com/powerfullz/override-rules/compare/src-v2.12.4...src-v2.12.5) (2026-12-25)
 
 
