@@ -23,7 +23,7 @@
 * **「微信消息」组**：`select`，候选 `DIRECT`（首位 = 默认直连）/ 各地区节点组 / `选择代理`，位置紧随「搜狗输入法」；规则集取 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) 的 Clash 版 WeChat 列表，`RULE-SET,WeChat` 紧随 `SogouInput`
 * **香港节点组固定 `select`**（手动选择），其余地区组仍随 `grouptype` 参数
 * **`threshold` 默认 1**：单节点地区（如只有一台的韩国）也单独成组
-* **polymarket 内联**：`polymarket.com` / `.cash` / `.app` / `.gg` / `poly.market` 直接写进「加密货币」组（GEOSITE 未收录）
+* **俄罗斯直连**：`GEOSITE,category-ru` 及 13 个 `category-*-ru` 子类 + `GEOIP,ru` → `DIRECT`（GEOSITE 块在 `RULE-SET,GFWList` 之前，`GEOIP,ru` 紧邻 `GEOIP,cn` 之前）
 * **链式代理**：落地节点放「日本-Zouter」+「香港-Wawo | IPV6」两个（`chain` 名称匹配 + `chain-server` 的 `server:port` 精确匹配，改名不失效），可在「落地节点」组里切换出口；「前置代理」组 = `DIRECT`（首位，默认不链）+ 其余全部非落地节点；同机多入站必须用 `IP:端口` 定位（Zouter 的 11160 是落地、29629 是香港-电信；Wawo 的 23454 是落地、29629 是电信中转，均**不可**只写 IP）
 * **release workflow 额外 purge `@dist` 精确变体**，保证客户端使用的链接即时拿到新构建
 
