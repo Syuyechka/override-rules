@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.12.4](https://github.com/powerfullz/override-rules/compare/src-v2.12.3...src-v2.12.4) (2026-12-25)
+
+
+### Features
+
+- Add mainland douyin rule set and proxy group ([726926a](https://github.com/powerfullz/override-rules/commit/726926a17411965fb6b5eb3354cfc027e86b91ea))
 ## [2.12.3](https://github.com/powerfullz/override-rules/compare/src-v2.12.2...src-v2.12.3) (2026-12-25)
 
 
