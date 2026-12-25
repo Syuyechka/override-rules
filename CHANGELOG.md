@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.12.3](https://github.com/powerfullz/override-rules/compare/src-v2.12.2...src-v2.12.3) (2026-12-25)
+
+
+### Features
+
+- Route weibo image domains to weibo group ([2509ec7](https://github.com/powerfullz/override-rules/commit/2509ec70b4255e5972d0dc1b9fffb72a8770102e))
 ## [2.12.2](https://github.com/powerfullz/override-rules/compare/src-v2.12.1...src-v2.12.2) (2026-12-25)
 
 
